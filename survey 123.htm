@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en-US" class="no-js" dir="ltr"><head><!-- base href="https://survey123.arcgis.com/share/version/v3.27/" --><title> survey 123</title><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer-when-downgrade"><meta name="description" content="ArcGIS Survey123 is a complete, form-centric solution for creating, sharing and analyzing surveys."><meta name="robots" content="index, follow"><meta property="og:url" content="https://survey123.arcgis.com"><meta property="og:title" content=" survey 123"><meta property="og:description" content="ArcGIS Survey123 is a complete, form-centric solution for creating, sharing and analyzing surveys."><meta property="og:image" content="https://survey123.arcgis.com/assets/img/Survey123_for_ArcGIS_220-dedcfce9.png"><meta property="og:type" content="website"><meta property="twitter:card" content="summary"><meta property="twitter:title" content="ArcGIS Survey123"><meta property="twitter:description" content="ArcGIS Survey123 is a complete, form-centric solution for creating, sharing and analyzing surveys."><meta property="twitter:image" content="https://survey123.arcgis.com/assets/img/Survey123_for_ArcGIS_220-dedcfce9.png"><meta property="twitter:site" content="@Esri"><link rel="icon" type="image/png" sizes="16x16" href="https://survey123.arcgis.com/share/version/v3.27/assets/img/favicon.ico"><style>* {
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+
+    .hide {
+      display: none;
+    }
+
+    .survey123-loading .survey123-loading__overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+    }
+
+    .survey123-loading .survey123-loading__bars {
+      position: fixed;
+      width: 100px;
+      height: 100px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      background: transparent;
+      transition: background-color 0.7s;
+
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .survey123-loading .survey123-loading__bars.hide {
+      display: none;
+    }
+
+    body:not([data-theme='theme-survey123-default']) .survey123-loading .survey123-loading__bars {
+      background: rgba(34, 34, 34, 0.8);
+      outline: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .survey123-loading__bar {
+      background-color: #31872E;
+      width: 8px;
+      margin: 0px;
+      height: 34px;
+      border-radius: 1px;
+      animation: survey123-loading-bar 0.7s ease-in-out infinite;
+      transition: background-color 0.7s;
+      transform: translateZ(0);
+    }
+
+    body:not([data-theme='theme-survey123-default']) .survey123-loading .survey123-loading__bar {
+      background-color: #ffffff;
+    }
+
+    .survey123-loading__bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .survey123-loading__bar:nth-child(2) {
+      animation-delay: 0.09s;
+      margin-left: 5px;
+      margin-right: 5px;
+    }
+
+    .survey123-loading__bar:nth-child(3) {
+      animation-delay: 0.18s;
+    }
+
+    @keyframes survey123-loading-bar {
+      100%,
+      0% {
+        transform: scaleY(0.5);
+        transform-origin: bottom;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+      }
+    }</style><script defer="defer" src="survey%20123_files/app-v3.27.394.bundle_paY0.js"></script><link rel="stylesheet" type="text/css" href="survey%20123_files/app-loader-v3.27.394_paY0.css"><link rel="stylesheet" type="text/css" href="survey%20123_files/app-render-v3.27.394_paY0.css"><script>!function(a,e){"object"==typeof exports?module.exports=e(require("globalize/dist/globalize-runtime/number"),require("globalize/dist/globalize-runtime/date")):e(a.Globalize)}(this,(function(a){var e=a._numberRound,r=a._numberToPartsFormatterFn,t=a._numberFormatterFn,i=a._numberParserFn,n=a._dateToPartsFormatterFn,m=a._dateFormatterFn,o=a._dateParserFn;return a.a821123423=r(["",,1,0,0,,,,,,"","0","-0","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b314646955=r(["",,2,0,0,,,,,,"","00","-00","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b822350247=r(["",,1,0,15,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a52117863=r(["",,1,15,15,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b822351208=r(["",,1,0,14,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a40800775=r(["",,1,14,14,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b822352169=r(["",,1,0,13,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a29483687=r(["",,1,13,13,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b822353130=r(["",,1,0,12,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a18166599=r(["",,1,12,12,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b822354091=r(["",,1,0,11,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a6849511=r(["",,1,11,11,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b822355052=r(["",,1,0,10,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b4467577=r(["",,1,10,10,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827632860=r(["",,1,0,9,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a304531141=r(["",,1,9,9,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827633821=r(["",,1,0,8,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b388571517=r(["",,1,8,8,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827634782=r(["",,1,0,7,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1081674175=r(["",,1,7,7,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827635743=r(["",,1,0,6,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1774776833=r(["",,1,6,6,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827636704=r(["",,1,0,5,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a1827087805=r(["",,1,5,5,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827637665=r(["",,1,0,4,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a1133985147=r(["",,1,4,4,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827638626=r(["",,1,0,3,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a440882489=r(["",,1,3,3,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827639587=r(["",,1,0,2,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b252220169=r(["",,1,2,2,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827640548=r(["",,1,0,1,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b945322827=r(["",,1,1,1,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1827641509=r(["",,1,0,0,,,,3,,"","#,##0.###","-#,##0.###","-","",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.b1767607263=r(["",,1,0,2,,,,3,,"%","#,##0%","-#,##0%%","-","%",e(),"∞","NaN",{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"}]),a.a1378886668=t(a("en").numberToPartsFormatter({raw:"0"})),a.b203855544=t(a("en").numberToPartsFormatter({raw:"00"})),a.b2071973044=t(a("en").numberToPartsFormatter({maximumFractionDigits:15})),a.a393641108=t(a("en").numberToPartsFormatter({minimumFractionDigits:15,maximumFractionDigits:15})),a.b2071974005=t(a("en").numberToPartsFormatter({maximumFractionDigits:14})),a.a382324020=t(a("en").numberToPartsFormatter({minimumFractionDigits:14,maximumFractionDigits:14})),a.b2071974966=t(a("en").numberToPartsFormatter({maximumFractionDigits:13})),a.a371006932=t(a("en").numberToPartsFormatter({minimumFractionDigits:13,maximumFractionDigits:13})),a.b2071975927=t(a("en").numberToPartsFormatter({maximumFractionDigits:12})),a.a359689844=t(a("en").numberToPartsFormatter({minimumFractionDigits:12,maximumFractionDigits:12})),a.b2071976888=t(a("en").numberToPartsFormatter({maximumFractionDigits:11})),a.a348372756=t(a("en").numberToPartsFormatter({minimumFractionDigits:11,maximumFractionDigits:11})),a.b2071977849=t(a("en").numberToPartsFormatter({maximumFractionDigits:10})),a.a337055668=t(a("en").numberToPartsFormatter({minimumFractionDigits:10,maximumFractionDigits:10})),a.a71719377=t(a("en").numberToPartsFormatter({maximumFractionDigits:9})),a.a1417734450=t(a("en").numberToPartsFormatter({minimumFractionDigits:9,maximumFractionDigits:9})),a.a71718416=t(a("en").numberToPartsFormatter({maximumFractionDigits:8})),a.a724631792=t(a("en").numberToPartsFormatter({minimumFractionDigits:8,maximumFractionDigits:8})),a.a71717455=t(a("en").numberToPartsFormatter({maximumFractionDigits:7})),a.a31529134=t(a("en").numberToPartsFormatter({minimumFractionDigits:7,maximumFractionDigits:7})),a.a71716494=t(a("en").numberToPartsFormatter({maximumFractionDigits:6})),a.b661573524=t(a("en").numberToPartsFormatter({minimumFractionDigits:6,maximumFractionDigits:6})),a.a71715533=t(a("en").numberToPartsFormatter({maximumFractionDigits:5})),a.b1354676182=t(a("en").numberToPartsFormatter({minimumFractionDigits:5,maximumFractionDigits:5})),a.a71714572=t(a("en").numberToPartsFormatter({maximumFractionDigits:4})),a.b2047778840=t(a("en").numberToPartsFormatter({minimumFractionDigits:4,maximumFractionDigits:4})),a.a71713611=t(a("en").numberToPartsFormatter({maximumFractionDigits:3})),a.a1554085798=t(a("en").numberToPartsFormatter({minimumFractionDigits:3,maximumFractionDigits:3})),a.a71712650=t(a("en").numberToPartsFormatter({maximumFractionDigits:2})),a.a860983140=t(a("en").numberToPartsFormatter({minimumFractionDigits:2,maximumFractionDigits:2})),a.a71711689=t(a("en").numberToPartsFormatter({maximumFractionDigits:1})),a.a167880482=t(a("en").numberToPartsFormatter({minimumFractionDigits:1,maximumFractionDigits:1})),a.a71710728=t(a("en").numberToPartsFormatter({maximumFractionDigits:0})),a.b385501874=t(a("en").numberToPartsFormatter({style:"percent",minimumFractionDigits:0,maximumFractionDigits:2})),a.b1293124635=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^\d+/,prefix:/^/,suffix:/^/}]),a.a1724213395=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.a1724212434=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.a1724211473=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.a1724210512=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.a1724209551=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.a1724208590=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022580310=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022581271=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022582232=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022583193=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022584154=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022585115=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022586076=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022587037=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022587998=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^((\d{1,3}(,\d{3})+|\d+)(\.\d+|\.)?|((\d{1,3}(,\d{3})+|\d+))?\.\d+)/,prefix:/^/,suffix:/^/}]),a.b2022588959=i([{".":".",",":",","%":"%","+":"+","-":"-",E:"E","‰":"‰"},,{infinity:/^∞/,nan:/^NaN/,negativePrefix:/^-/,negativeSuffix:/^/,number:/^(\d{1,3}(,\d{3})+|\d+)/,prefix:/^/,suffix:/^/}]),a.a2122364151=n({1:a("en").numberFormatter({raw:"0"})},{pattern:"MMM d, y",timeSeparator:":",months:{M:{3:{1:"Jan",2:"Feb",3:"Mar",4:"Apr",5:"May",6:"Jun",7:"Jul",8:"Aug",9:"Sep",10:"Oct",11:"Nov",12:"Dec"}}}}),a.a2011541116=n({1:a("en").numberFormatter({raw:"0"}),2:a("en").numberFormatter({raw:"00"})},{pattern:"M/d/yy",timeSeparator:":"}),a.b683761904=n({1:a("en").numberFormatter({raw:"0"})},{pattern:"MMMM d, y",timeSeparator:":",months:{M:{4:{1:"January",2:"February",3:"March",4:"April",5:"May",6:"June",7:"July",8:"August",9:"September",10:"October",11:"November",12:"December"}}}}),a.a64108448=n({1:a("en").numberFormatter({raw:"0"})},{pattern:"MMMM y",timeSeparator:":",months:{M:{4:{1:"January",2:"February",3:"March",4:"April",5:"May",6:"June",7:"July",8:"August",9:"September",10:"October",11:"November",12:"December"}}}}),a.a1269826356=n({1:a("en").numberFormatter({raw:"0"})},{pattern:"MMM d",timeSeparator:":",months:{M:{3:{1:"Jan",2:"Feb",3:"Mar",4:"Apr",5:"May",6:"Jun",7:"Jul",8:"Aug",9:"Sep",10:"Oct",11:"Nov",12:"Dec"}}}}),a.b1772580693=n({},{pattern:"cccc",timeSeparator:":",days:{c:{4:{sun:"Sunday",mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday"}}}}),a.b696469024=n({1:a("en").numberFormatter({raw:"0"})},{pattern:"y",timeSeparator:":"}),a.a963207574=n({1:a("en").numberFormatter({raw:"0"}),2:a("en").numberFormatter({raw:"00"})},{pattern:"h:mm:ss a",timeSeparator:":",dayPeriods:{am:"AM",pm:"PM"}}),a.b1628081667=n({1:a("en").numberFormatter({raw:"0"}),2:a("en").numberFormatter({raw:"00"})},{pattern:"h:mm a",timeSeparator:":",dayPeriods:{am:"AM",pm:"PM"}}),a.a481468996=n({1:a("en").numberFormatter({raw:"0"}),2:a("en").numberFormatter({raw:"00"})},{pattern:"MMM d, y, h:mm:ss a",timeSeparator:":",months:{M:{3:{1:"Jan",2:"Feb",3:"Mar",4:"Apr",5:"May",6:"Jun",7:"Jul",8:"Aug",9:"Sep",10:"Oct",11:"Nov",12:"Dec"}}},dayPeriods:{am:"AM",pm:"PM"}}),a.b1505074289=n({1:a("en").numberFormatter({raw:"0"}),2:a("en").numberFormatter({raw:"00"})},{pattern:"M/d/yy, h:mm a",timeSeparator:":",dayPeriods:{am:"AM",pm:"PM"}}),a.a1286203598=m(a("en").dateToPartsFormatter({date:"medium"})),a.b93641787=m(a("en").dateToPartsFormatter({date:"short"})),a.a218160295=m(a("en").dateToPartsFormatter({date:"long"})),a.a815390825=m(a("en").dateToPartsFormatter({skeleton:"yMMMM"})),a.a878419275=m(a("en").dateToPartsFormatter({skeleton:"MMMd"})),a.a2130979522=m(a("en").dateToPartsFormatter({skeleton:"EEEE"})),a.a1493315369=m(a("en").dateToPartsFormatter({skeleton:"y"})),a.a127047021=m(a("en").dateToPartsFormatter({time:"medium"})),a.a561702726=m(a("en").dateToPartsFormatter({time:"short"})),a.b1998581093=m(a("en").dateToPartsFormatter({datetime:"medium"})),a.b753791912=m(a("en").dateToPartsFormatter({datetime:"short"})),a.a374634685=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"MMM d, y",digitsRe:/\d/,"gregorian/months/format/abbreviated":[["1",/^Jan/],["2",/^Feb/],["3",/^Mar/],["4",/^Apr/],["5",/^May/],["6",/^Jun/],["7",/^Jul/],["8",/^Aug/],["9",/^Sep/],["10",/^Oct/],["11",/^Nov/],["12",/^Dec/]]}),a.a1816615414=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"M/d/yy",digitsRe:/\d/}),a.b828597162=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"MMMM d, y",digitsRe:/\d/,"gregorian/months/format/wide":[["9",/^September/],["2",/^February/],["11",/^November/],["12",/^December/],["1",/^January/],["10",/^October/],["8",/^August/],["3",/^March/],["4",/^April/],["6",/^June/],["7",/^July/],["5",/^May/]]}),a.a1344116250=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"MMMM y",digitsRe:/\d/,"gregorian/months/format/wide":[["9",/^September/],["2",/^February/],["11",/^November/],["12",/^December/],["1",/^January/],["10",/^October/],["8",/^August/],["3",/^March/],["4",/^April/],["6",/^June/],["7",/^July/],["5",/^May/]]}),a.a1034022266=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"MMM d",digitsRe:/\d/,"gregorian/months/format/abbreviated":[["1",/^Jan/],["2",/^Feb/],["3",/^Mar/],["4",/^Apr/],["5",/^May/],["6",/^Jun/],["7",/^Jul/],["8",/^Aug/],["9",/^Sep/],["10",/^Oct/],["11",/^Nov/],["12",/^Dec/]]}),a.b2008384783=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"cccc",digitsRe:/\d/,"gregorian/days/stand-alone/wide":[["wed",/^Wednesday/],["thu",/^Thursday/],["sat",/^Saturday/],["tue",/^Tuesday/],["sun",/^Sunday/],["mon",/^Monday/],["fri",/^Friday/]]}),a.b891394726=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"y",digitsRe:/\d/}),a.b784521892=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"h:mm:ss a",digitsRe:/\d/,"gregorian/dayPeriods/format/wide":[["am",/^AM/],["am-alt-variant",/^am/],["pm",/^PM/],["pm-alt-variant",/^pm/]]}),a.b1823007369=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"h:mm a",digitsRe:/\d/,"gregorian/dayPeriods/format/wide":[["am",/^AM/],["am-alt-variant",/^am/],["pm",/^PM/],["pm-alt-variant",/^pm/]]}),a.a1507005194=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"MMM d, y, h:mm:ss a",digitsRe:/\d/,"gregorian/months/format/abbreviated":[["1",/^Jan/],["2",/^Feb/],["3",/^Mar/],["4",/^Apr/],["5",/^May/],["6",/^Jun/],["7",/^Jul/],["8",/^Aug/],["9",/^Sep/],["10",/^Oct/],["11",/^Nov/],["12",/^Dec/]],"gregorian/dayPeriods/format/wide":[["am",/^AM/],["am-alt-variant",/^am/],["pm",/^PM/],["pm-alt-variant",/^pm/]]}),a.b225066487=o(a("en").numberParser({raw:"0"}),{preferredTimeData:"h"},{pattern:"M/d/yy, h:mm a",digitsRe:/\d/,"gregorian/dayPeriods/format/wide":[["am",/^AM/],["am-alt-variant",/^am/],["pm",/^PM/],["pm-alt-variant",/^pm/]]}),a}));</script><style>body[data-theme="theme-custom"] {
+      --s123-webapp-theme-header-backgroundColor: #07531c;
+--s123-webapp-theme-header-textColor: #ffffff;
+--s123-webapp-theme-form-backgroundColor: #efebe8;
+--s123-webapp-theme-form-backgroundOpacity: 0.9;
+--s123-webapp-theme-form-textColor: #000000;
+--s123-webapp-theme-form-primaryColor: #07531c;
+--s123-webapp-theme-form-primaryTextColor: #ffffff;
+--s123-webapp-theme-form-inputTextColor: #ffffff;
+--s123-webapp-theme-form-inputBackgroundColor: #a7c198;
+--s123-webapp-theme-webpage-backgroundColor: #3f724e;
+--s123-webapp-theme-calculated-primaryColorOnFormBackgroundColor: #4c8059;
+--s123-webapp-theme-calculated-primaryColorOnInputBackgroundColor: #87ab7f;
+--s123-webapp-theme-calculated-primaryColorOnInputBorderColor: #679566;
+--s123-webapp-theme-calculated-formHintTextColor: #000000;
+--s123-webapp-theme-calculated-inputBorderColor: #869a7a;
+--s123-webapp-theme-calculated-iconColor: #869a7a;
+--s123-webapp-theme-calculated-inputBackgroundDisiableColor: #cbd6c0;
+--s123-webapp-theme-calculated-inputBorderDisiableColor: #bac2b1;
+--s123-webapp-theme-calculated-formInputTextDisiableColor: #ffffff66;
+--s123-webapp-theme-calculated-activeIconColor: #377441;
+--s123-webapp-theme-calculated-errorColor: #ecdcd7;
+--s123-webapp-theme-calculated-separateColor: #9fb790;
+--s123-webapp-theme-calculated-separateLineColor: #d7d4d1;
+--s123-webapp-theme-calculated-disiableColor: #92ae96;
+--s123-webapp-theme-calculated-focusColor: #c0ccbf;
+--s123-webapp-theme-form-primaryColor-opacity-07: #07531c33;
+--s123-webapp-theme-form-primaryColor-opacity-04: #07531c66;
+--s123-webapp-theme-form-primaryColor-opacity-01: #07531c99;
+--s123-webapp-theme-form-primaryTextColor-opacity-01: #ffffff99;
+
+    }</style><style>body[data-theme="theme-custom"] {
+      --calcite-ui-brand: undefined;
+      --calcite-ui-focus-color: undefined;
+      
+    }</style><link rel="stylesheet" type="text/css" href="survey%20123_files/67547-v3.27.394_paY0.css"><link rel="stylesheet" type="text/css" href="survey%20123_files/widget-map-point-v3.27.394_paY0.css"><link rel="stylesheet" type="text/css" href="survey%20123_files/widget-address-v3.27.394_paY0.css"><link type="text/css" rel="stylesheet" href="survey%20123_files/main_paY0.css"><script src="survey%20123_files/index_paY0.js" id="calcite-esm" type="module"></script><link rel="stylesheet" type="text/css" href="survey%20123_files/lazy-sdk-modules-v3.27.394_paY0.css"></head><body data-theme="theme-custom" lang="en-US" dir="ltr"><div class="survey123-loading hide"><div class="survey123-loading__overlay"></div><div class="survey123-loading__bars"><div class="survey123-loading__bar"></div><div class="survey123-loading__bar"></div><div class="survey123-loading__bar"></div></div></div><div class="topbar noprint" role="banner">
+    <navbar class="clearfix hide">
+      <div class="container">
+        <!-- skip navbar -->
+        <a class="navbar__skip" tabindex="0" role="link">Skip to main content</a>
+        <!-- beta tag -->
+        <div class="navbar__betaTag hide">
+          BETA
+        </div>
+
+        <!-- print-->
+        <div class="navbar__print">
+          <button id="print-form-btn" class="hide" data-i18n="app.print" title="Print">Print</button>
+        </div>
+
+        <!-- <button id="open-in-app-btn" class="btn btn-default" data-i18n="app.openInSurvey123App"></button> -->
+
+        <!-- survey123 language-selector-->
+        <div class="navbar__language survey123-language-selector hide" tabindex="0">
+          <span class="survey123-language-selector__icon"></span>
+
+          
+
+          <!--survey123-language-selector-->
+          <span class="survey123-language-selector__switcher"></span>
+          <div class="survey123-language-selector__menu">
+            <ul></ul>
+          </div>
+        </div>
+
+        <!-- filler-->
+        <div class="flex-filler"></div>
+
+        <!-- user login-->
+        <div class="mavbar__signin form-user-login" tabindex="-1">
+          <a class="user-img" tabindex="-1" role="presentation">
+            <img alt="profile image">
+            
+          </a>
+          <div class="user-detail" style="display: none;">
+            <a class="user-info" target="_blank" role="link">
+              <div class="user-img-big">
+                <img alt="profile image">
+              </div>
+              <p class="full-name"></p>
+              <p class="user-name"></p>
+            </a>
+            <hr>
+            <a class="logout" id="sign-out" data-i18n="app.signout" tabindex="0" data-a11y="ignore" role="button">Sign out</a>
+          </div>
+          <button id="sign-in" data-i18n="app.signin" class="login navbar-button hide" title="Sign in">Sign in</button>
+        </div>
+
+      </div>
+    </navbar><div class="container form-error" style=""></div></div><div class="container main" style="margin-top: 30px;"><section class="page" id="formPage" role="main"><div class="form-container"><div class="form-background"></div><div class="form-header hasImage" role="heading" aria-level="1" id="f29qjp"><img src="survey%20123_files/whatsapp_image_2026_11_28_at_23_1795869568851_paY0.jpeg" style="width:100%;"></div><div class="form-subHeader ql-editor"><p style="text-align:center;"><strong style="font-size:24px;"> Arc GIS Online تقييم تجربة استخدام منصة </strong></p></div><div class="paper form-body" role="presentation"><form autocomplete="off" novalidate="novalidate" class="or clearfix print-relevant-only" dir="ltr" data-form-id="survey" role="presentation" onsubmit="return false;" data-edited="false">
+<!--This form was created by transforming an ODK/OpenRosa-flavored (X)Form using an XSL stylesheet created by Enketo LLC.--><section class="form-logo"></section><h3 dir="auto" id="form-title">Survey title not set</h3><select id="form-languages" style="display:none;" data-default-lang="und"> <option value="und" data-dir="ltr" selected="selected">default</option></select><label class="question non-select hidden-note generated_note generated_note_form_title readonly" style="display: none;"><span lang="und" class="option-label active">                 </span><img lang="und" class="active" src="survey%20123_files/whatsapp_image_2026_11_28_at_23_1795869568851_paY0.jpeg" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/generated_note_form_title:label" id="id1" alt="image"><span class="or-hint active ql-editor" id="id2"><p style="text-align:center;"><strong style="font-size:24px;"> Arc GIS Online تقييم تجربة استخدام منصة </strong></p></span><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/generated_note_form_title" data-type-xml="string" readonly="readonly" id="id3" aria-describedby="id2" class="empty" aria-hidden="true" style="display: none;"></label><label class="question non-select generated_note generated_note_form_submit_text hidden-note readonly" style="display: none;"><div class="label-container"><span class="question-label active" id="id4" role="heading" aria-level="3">Submit</span></div><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/generated_note_form_submit_text" data-type-xml="string" readonly="readonly" id="id5" aria-labelledby="id4" class="empty" aria-hidden="true" style="display: none;"></label><label class="question non-select generated_note generated_note_form_footer hidden-note readonly" style="display: none;"><div class="label-container"><span class="question-label active" id="id6" role="heading" aria-level="3"><p style="text-align:center;">شكرا لتعاونكم </p></span></div><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/generated_note_form_footer" data-type-xml="string" readonly="readonly" id="id7" aria-labelledby="id6" class="empty" aria-hidden="true" style="display: none;"></label><label class="question non-select generated_note generated_note_prompt_submitted hidden-note readonly" style="display: none;"><div class="label-container"><span class="question-label active" id="id8" role="heading" aria-level="3"><p style="text-align:center;"><br></p><p style="text-align:center;"><strong style="font-size:24px;"><img alt="شكرا لك على تعاونك تم ارسال ردك بنجاح" src="survey%20123_files/__survey123_builtin_thankYouScreen_icon_paY0.svg" width="92"></strong></p><p style="text-align:center;"><br></p><p style="text-align:center;"><strong style="font-size:24px;">شكرا لك على تعاونك </strong></p><p style="text-align:center;"><strong style="font-size:24px;">تم ارسال ردك بنجاح</strong></p></span></div><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/generated_note_prompt_submitted" data-type-xml="string" readonly="readonly" id="id9" aria-labelledby="id8" class="empty" aria-hidden="true" style="display: none;"></label><label class="question non-select "><div class="label-container"><span class="question-label active" id="id10" role="heading" aria-level="3">الاســـــم</span><span class="required" id="id11">*</span></div><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_2" data-required="true()" data-type-xml="string" id="id12" aria-labelledby="id10" aria-describedby="id12" aria-required="true"><span class="or-required-msg active" id="id12" data-i18n="constraint.required" role="alert" title="This is a required question.">This is a required question.</span><span class="or-runtime-msg active" role="alert">Answer must be at most 256 characters.</span></label><label class="question non-select or-appearance-geocode type-address"><div class="label-container"><span class="question-label active" id="id13" role="heading" aria-level="3">اكتب مكان مقر دراستك</span></div><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_23" data-type-xml="string" id="id14" aria-labelledby="id13" style="display: none;"><span class="or-runtime-msg active" role="alert">Answer must be at most 255 characters.</span><div class="survey123-search-widget">
+            <i class="webform-svg-icon search"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" fill="none" viewBox="0 0 16 18"><path fill="#333" fill-rule="evenodd" d="M13 3.295C13 1.28 10.833-.002 8-.002s-5 1.28-5 3.297v9.855l5 4.848 5-4.848zm-8.994-.133C4.109 1.932 5.653.998 8 .998l.248.004C10.537 1.068 12 2.045 12 3.295v9.43l-4 3.88-4-3.879v-9.43zM8 2.998a3 3 0 1 1 0 6 3 3 0 0 1 0-6m-2 3a2 2 0 1 1 4 0 2 2 0 0 1-4 0" clip-rule="evenodd"></path></svg></i>
+            <div class="esri-search esri-widget"><div class="esri-search__container"><form class="esri-search__form" role="search"><calcite-autocomplete class="esri-search__autocomplete" title="" alignment="start" overlay-positioning="fixed" placement="bottom-start" scale="m" status="idle" top-layer-disabled="" icon="search" max-length="128" name="1a28a38f1a2-widget-0" calcite-hydrated=""><input aria-hidden="true" slot="hidden-form-input" name="1a28a38f1a2-widget-0" tabindex="-1"></calcite-autocomplete><button class="esri-search__submit-button" type="submit">Search</button></form></div></div>
+            <div class="survey123-search-widget__msg"></div>
+            <div class="survey123-search-widget__mask">
+              <div class="content">Loading...</div>
+            </div>
+        </div>
+        <div class="survey123-search-widget__error">
+          <i class="webform-svg-icon no-theme error"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16"><path fill="#00000" fill-rule="evenodd" d="M8 0C3.6 0 0 3.6 0 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8m0 15c-3.85 0-7-3.15-7-7s3.15-7 7-7 7 3.15 7 7-3.15 7-7 7M7 3v7h2V3zm0 8v2h2v-2z" clip-rule="evenodd"></path></svg></i>
+          <div class="content"></div>
+        </div>
+        <div class="survey123-search-widget__suggest">
+          <div class="content"></div>
+        </div></label><label class="question non-select type-geopoint"><div class="label-container"><span class="question-label active" id="id15" role="heading" aria-level="3">اختار موقعك الجغرافي الحالي</span><span class="required" id="id16">*</span></div><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_20" data-required="true()" data-type-xml="geopoint" id="id17" style="display: none;" aria-required="true" xmax="4899972.377410649" xmin="1974574.4308811578" ymax="3945464.811979448" ymin="2384926.442509703" extent-wkid="102100"><div class="esri-geo widget">
+    <div class="widget-popup-close"><i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill-rule="evenodd" d="M12 1.2 10.8 0 6 4.8 1.2 0 0 1.2 4.8 6 0 10.8 1.2 12 6 7.2l4.8 4.8 1.2-1.2L7.2 6z"></path></svg></i></div>
+    <div class="map-wrapper">
+      <div class="loading" style="display: none;">
+        <div class="content">
+          <div class="survey123-loading-bar">
+            <div class="loading-bar"></div><div class="loading-bar"></div><div class="loading-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MASK SECTION -->
+      <div class="scrollMask" style="transition:0.5s opacity ease-in-out;">Use Ctrl+scroll to zoom the map</div>
+
+      <!-- MAP SECTION -->
+      <div class="map-canvas-wrapper">
+        <div class="map-canvas esri-view esri-view-width-small esri-view-width-greater-than-xsmall esri-view-width-less-than-medium esri-view-width-less-than-large esri-view-width-less-than-xlarge esri-view-height-xsmall esri-view-height-less-than-small esri-view-height-less-than-medium esri-view-height-less-than-large esri-view-height-less-than-xlarge esri-view-orientation-landscape" id="map727656"><div class="esri-view-root"><div class="esri-view-surface esri-view-surface--touch-none" role="application" tabindex="0" aria-labelledby="id15" aria-describedby="id17"><canvas style="width: 598px; height: 319px; display: block;" width="478" height="255"></canvas></div><div class="esri-overlay-surface"><div style="visibility: hidden;"></div></div><div dir="ltr" class="esri-widget esri-view-attribution esri-attribution calcite-mode-light">
+      <div class="esri-attribution__sources esri-interactive" tabindex="0">Map data © OpenStreetMap contributors, Microsoft, Facebook, Inc. and its affiliates, Esri Community Maps contributors, Map layer by Esri</div>
+      <div class="esri-attribution__powered-by">
+        Powered by
+        <a class="esri-attribution__link" href="https://www.esri.com/" rel="noreferrer" target="_blank">Esri</a>
+      </div></div><div class="esri-ui calcite-mode-light" style="inset: 0px;" lang="en-US"><div class="esri-ui-inner-container esri-ui-corner-container" style="inset: 10px 10px 25px;"><div class="esri-ui-top-left esri-ui-corner"><div class="esri-component esri-search esri-widget"><div class="esri-search__container"><form class="esri-search__form" role="search"><calcite-autocomplete class="esri-search__autocomplete" title="Find address or place" alignment="start" overlay-positioning="fixed" placement="bottom-start" scale="m" status="idle" top-layer-disabled="" icon="search" max-length="128" name="1a28a38fcf1-widget-3" calcite-hydrated=""><calcite-autocomplete-item icon-start="gps-on" calcite-hydrated=""></calcite-autocomplete-item><input aria-hidden="true" slot="hidden-form-input" name="1a28a38fcf1-widget-3" tabindex="-1"></calcite-autocomplete><button class="esri-search__submit-button" type="submit">Search</button></form></div></div><div class="esri-component esri-zoom esri-widget"><calcite-button class="esri-widget--button" title="Zoom in" alignment="center" appearance="solid" kind="neutral" scale="m" split-child="false" type="button" width="auto" icon-start="plus" calcite-hydrated=""></calcite-button><calcite-button class="esri-widget--button" title="Zoom out" alignment="center" appearance="solid" kind="neutral" scale="m" split-child="false" type="button" width="auto" icon-start="minus" calcite-hydrated=""></calcite-button></div><div class="esri-widget-group esri-component"><div class="esri-component esri-home esri-widget"><calcite-button class="esri-widget--button" title="Default map view" alignment="center" appearance="solid" kind="neutral" scale="m" split-child="false" type="button" width="auto" icon-start="home" calcite-hydrated=""></calcite-button></div><div class="esri-component esri-locate esri-widget"><calcite-button class="esri-widget--button" title="Cancel" alignment="center" appearance="solid" kind="neutral" scale="m" split-child="false" type="button" width="auto" icon-start="" calcite-hydrated=""><calcite-loader aria-label="" id="16f77889-36bb-0c5e-e1cd-bbf33e165699" role="progressbar" inline="" scale="m" type="indeterminate" calcite-hydrated=""></calcite-loader></calcite-button></div></div><div tabindex="0" role="button" aria-label="large map" class="map-expand esri-widget esri-widget--button esri-component" title="Large map">
+              <i class="webform-svg-icon no-theme expand"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path fill="#333" d="M13 13V9h1v5H9v-1zM1 13h4v1H0V9h1zM13 1H9V0h5v5h-1zM1 1h4V0H0v5h1z"></path></svg></i>
+              <i class="webform-svg-icon no-theme collapse" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path fill="#333" d="M4 4V0h1v5H0V4zm6 0h4v1H9V0h1zm-6 6H0V9h5v5H4zm6 0h4V9H9v5h1z"></path></svg></i>
+            </div></div><div class="esri-ui-top-right esri-ui-corner"><div tabindex="0" role="button" class="esri-widget esri-widget--button survey123-map-gallery-button esri-component" title="Map Gallery">
+        <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="#333" d="m15 13.707-1.5-1.5-1.293 1.293 1.5 1.5H15zm0-1.414V10h-2.293zM11.293 10H10v5h2.293l-1.5-1.5 2-2zM9 9h7v7H9zm1-4v1h5V1h-.242c.055.68-.14 1.214-.618 1.549-.246.172-.538.246-.87.252h-.06q.061.152.095.294c.208.88-.477 1.26-1.485.872l-.026-.01.5 1.043zm0-1h.699c-.382-.51-.48-1.012.175-1.21.294-.089.68.002 1.306.243l.045.018a4 4 0 0 0-.284-.479c-.32-.452.041-.876.476-.864.06.002.118.009.2.021l.193.032c.183.029.318.042.443.04.148-.003.253-.03.314-.072.163-.114.237-.338.187-.729H10zM9 0h7v7H9zM2.004 1H1v2.017c.481-.042.954-.288 1.429-.755A10 10 0 0 1 2.004 1m1.038 0q.504 1.719 1.529 2.782A4.4 4.4 0 0 1 6 3.105V1zM6 4.152a3.3 3.3 0 0 0-.64.302q.303.21.64.381zm0 1.784a6.5 6.5 0 0 1-1.397-.794 3.2 3.2 0 0 0-.45.858H6zM3.105 6a4.3 4.3 0 0 1 .747-1.522 6.7 6.7 0 0 1-.962-1.283c-.593.51-1.226.789-1.89.825V6zM0 0h7v7H0zm6 11.707-1 1v1.36l-4-.5V15h5zm-5 .852 3 .375v-.641l2-2V10H1zM0 9h7v7H0z"></path></svg></i>
+    </div><div tabindex="0" role="button" class="esri-widget esri-widget--button delete disabled esri-component" title="Delete">
+                              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="16" viewBox="0 0 14 16"><path fill="#333" fill-rule="evenodd" d="M5 0h4a1 1 0 0 1 1 1v1h3.5a.5.5 0 1 1 0 1h-1v11a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V3h-1a.5.5 0 0 1 0-1H4V1a1 1 0 0 1 1-1m0 1v1h4V1zM2.5 3v11a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V3zm7 2a.5.5 0 0 1 .5.5v7a.5.5 0 1 1-1 0v-7a.5.5 0 0 1 .5-.5M7 5a.5.5 0 0 1 .5.5v7a.5.5 0 1 1-1 0v-7A.5.5 0 0 1 7 5M4.5 5a.5.5 0 0 1 .5.5v7a.5.5 0 1 1-1 0v-7a.5.5 0 0 1 .5-.5"></path></svg></i>
+                            </div></div><div class="esri-ui-bottom-left esri-ui-corner"><div class="dd-format-viewer esri-component" style="display: none;"></div></div><div class="esri-ui-bottom-right esri-ui-corner"></div></div><div class="esri-ui-inner-container esri-ui-manual-container"><div class="survey123-component-container esri-component"><div class="msg-container"></div></div><div class="survey-map-gallery survey-map-gallery--hidden esri-component">
+      <div class="survey-map-gallery__header">
+        <span data-i18n="esriGeoQuestion.basemapWidgetTitle">Map Gallery</span>
+        <div tabindex="0" role="button" class="survey-map-gallery__close">
+          <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill-rule="evenodd" d="M12 1.2 10.8 0 6 4.8 1.2 0 0 1.2 4.8 6 0 10.8 1.2 12 6 7.2l4.8 4.8 1.2-1.2L7.2 6z"></path></svg></i>
+        </div>
+      </div>
+      <div class="survey-map-gallery__content">
+        <div class="survey-map-gallery__container">
+          
+      <div class="survey-map-gallery__item " id="86de95d4e0244cba80f0fa2c9403a7b2">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/thumbnail1591224931210_paY0.jpeg" title="Imagery" alt="Imagery">
+          </div>
+          <span class="survey-map-gallery__title">Imagery</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="2ea9c9cf54cb494187b03a5057d1a830">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Jhbrid_thumb_b2_paY0.jpg" title="Imagery Hybrid" alt="Imagery Hybrid">
+          </div>
+          <span class="survey-map-gallery__title">Imagery Hybrid</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="f81bc478e12c4f1691d0d7ab6361f5a6">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/street_thumb_b2wm_paY0.jpg" title="Streets" alt="Streets">
+          </div>
+          <span class="survey-map-gallery__title">Streets</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="588f0e0acc514c11bc7c898fed9fc651">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/topo_thumb_b2wm_paY0.jpg" title="Topographic" alt="Topographic">
+          </div>
+          <span class="survey-map-gallery__title">Topographic</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="61ffcf610f314933916e4b2c0e477b29">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/navigation_thumb_b2_paY0.jpg" title="Navigation" alt="Navigation">
+          </div>
+          <span class="survey-map-gallery__title">Navigation</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="1c8ddaba2ee9498cb0025554351e5475">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/streetnight_thumb_b2_paY0.jpg" title="Streets (Night)" alt="Streets (Night)">
+          </div>
+          <span class="survey-map-gallery__title">Streets (Night)</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="1536abe5e5504e5db380ccfaa9b6fd8d">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Terrain_Labels_Web_map_paY0.jpg" title="Terrain with Labels" alt="Terrain with Labels">
+          </div>
+          <span class="survey-map-gallery__title">Terrain with Labels</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="de45b9cad20141ebb82fae0da8b3e2c6">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/lightgray_thumb_b2wm_paY0.jpg" title="Light Gray Canvas" alt="Light Gray Canvas">
+          </div>
+          <span class="survey-map-gallery__title">Light Gray Canvas</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="a343955125bf4002987c400ad6d0346c">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/darkgray_thumb_b2wm_paY0.jpg" title="Dark Gray Canvas" alt="Dark Gray Canvas">
+          </div>
+          <span class="survey-map-gallery__title">Dark Gray Canvas</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="a778896b6c254285ac179b6f8a68cbe3">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Outdoor_paY0.jpg" title="Outdoor" alt="Outdoor">
+          </div>
+          <span class="survey-map-gallery__title">Outdoor</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="620875bf8a1945e799cf8bd5f25784d7">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/thumbnail1541180692006_paY0.jpeg" title="Oceans" alt="Oceans">
+          </div>
+          <span class="survey-map-gallery__title">Oceans</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="4afed5cef9734e3eac2f247071b63869">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/thumbnail1566584105475_paY0.jpeg" title="National Geographic Style Map" alt="National Geographic Style Map">
+          </div>
+          <span class="survey-map-gallery__title">National Geographic Style Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="c29cfb7875fc4b97b58ba6987c460862">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/thumbnail1547740877120_paY0.jpeg" title="OpenStreetMap Style" alt="OpenStreetMap Style">
+          </div>
+          <span class="survey-map-gallery__title">OpenStreetMap Style</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="769a0b99ce9d4fd5bbc8a6a0c1231c1f">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Charted_Territory_paY0.jpeg" title="Charted Territory Map" alt="Charted Territory Map">
+          </div>
+          <span class="survey-map-gallery__title">Charted Territory Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="8b18b6ff9f39438fab763b888bab4b2f">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Community_Map_paY0.jpeg" title="Community Map" alt="Community Map">
+          </div>
+          <span class="survey-map-gallery__title">Community Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="5823c9dc50114a49be191e437e0c2cc0">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Navigation_Dark_Mode_paY0.jpeg" title="Navigation (Dark)" alt="Navigation (Dark)">
+          </div>
+          <span class="survey-map-gallery__title">Navigation (Dark)</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="7226875e590144e594207bd8a2efbff5">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Newspaper_Map_paY0.jpeg" title="Newspaper Map" alt="Newspaper Map">
+          </div>
+          <span class="survey-map-gallery__title">Newspaper Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="9b5ac84489b748c5964105c08412daa0">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Human_Geography_Map_paY0.jpeg" title="Human Geography Map" alt="Human Geography Map">
+          </div>
+          <span class="survey-map-gallery__title">Human Geography Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="568925833dc2468790678e3b69ffdb48">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Human_Geography_Dark_paY0.jpeg" title="Human Geography Dark Map" alt="Human Geography Dark Map">
+          </div>
+          <span class="survey-map-gallery__title">Human Geography Dark Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="fab5d5b9c99448baa1a392bdd4f9d05b">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Modern_Antique_Map_paY0.jpeg" title="Modern Antique Map" alt="Modern Antique Map">
+          </div>
+          <span class="survey-map-gallery__title">Modern Antique Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="209fb9cc05c346c3b9275603f2709824">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Mid_Century_Map_paY0.jpeg" title="Mid-Century Map" alt="Mid-Century Map">
+          </div>
+          <span class="survey-map-gallery__title">Mid-Century Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="d9915f40d8d64098b9e1e2f8515d1c7a">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Nova_Map_paY0.jpeg" title="Nova Map" alt="Nova Map">
+          </div>
+          <span class="survey-map-gallery__title">Nova Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="b393589f4f7048eea8752eb22225d540">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Colored_Pencil_paY0.jpeg" title="Colored Pencil Map" alt="Colored Pencil Map">
+          </div>
+          <span class="survey-map-gallery__title">Colored Pencil Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="eefcfddfe63947e1bf949b2f0d5a9fe6">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Firefly_Imagery_Hybrid_paY0.png" title="Firefly Imagery Hybrid" alt="Firefly Imagery Hybrid">
+          </div>
+          <span class="survey-map-gallery__title">Firefly Imagery Hybrid</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="755dc1e5660042d4874fca2d96ed4bf4">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/thumbnail_blueprint_paY0.jpg" title="Blueprint" alt="Blueprint">
+          </div>
+          <span class="survey-map-gallery__title">Blueprint</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="1dea5464e22a481098713705c86c0ef5">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Topographic_Multisource_paY0.jpg" title="Topographic (Vector)" alt="Topographic (Vector)">
+          </div>
+          <span class="survey-map-gallery__title">Topographic (Vector)</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="986f04fd9ad9410783c67c779d02e5ba">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Environment_paY0.jpg" title="Environment Map" alt="Environment Map">
+          </div>
+          <span class="survey-map-gallery__title">Environment Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="59ab6443aaab4b5ca94db6d0b17633b6">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Enhanced_Contrast_paY0.jpg" title="Enhanced Contrast Map" alt="Enhanced Contrast Map">
+          </div>
+          <span class="survey-map-gallery__title">Enhanced Contrast Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="c20a5be9c5c4480b95d402c23e4aee60">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/Enhanced_Contrast_Dark_paY0.jpg" title="Enhanced Contrast Dark Map" alt="Enhanced Contrast Dark Map">
+          </div>
+          <span class="survey-map-gallery__title">Enhanced Contrast Dark Map</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="5badf68b6b534248bf27c879130507c6">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/NavigationPlaces_paY0.jpg" title="Navigation (Places)" alt="Navigation (Places)">
+          </div>
+          <span class="survey-map-gallery__title">Navigation (Places)</span>
+      </div>
+      
+      <div class="survey-map-gallery__item " id="2147164e009349f7bc0889fe33bc715a">
+          <div tabindex="0" role="button" class="survey-map-gallery__thumbnail">
+            <div class="survey-map-gallery__item-mask">
+              <i class="webform-svg-icon no-theme"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" viewBox="0 0 15 12"><path fill-rule="evenodd" d="M12.931 0 15 2.087 5.172 12 0 6.783l2.069-2.087 3.103 3.13z"></path></svg></i>
+            </div>
+            <img src="survey%20123_files/NavigationDarkPlaces_paY0.jpg" title="Navigation (Dark - Places)" alt="Navigation (Dark - Places)">
+          </div>
+          <span class="survey-map-gallery__title">Navigation (Dark - Places)</span>
+      </div>
+      
+        </div>
+      </div>
+    </div></div></div></div><div class="esri-view-user-storage"></div></div>
+        <div class="info"></div>
+      </div>
+
+      <!-- TOOLS SECTION -->
+      <div class="geo-controller inputMode">
+
+        <!-- ICON SECTION -->
+        <div class="geo-icon-section"><ul class="geo-switcher-menu">
+          <li class="selected"><a value="DD" href="javascript: void(0);" data-i18n="esriGeoQuestion.coordsDD">Decimal degrees</a></li>
+          <li><a value="DMS" href="javascript: void(0);" data-i18n="esriGeoQuestion.corrdsDMS">Degree minutes seconds</a></li>
+          <li><a value="MGRS" href="javascript: void(0);" data-i18n="esriGeoQuestion.coordsMGRS">MGRS</a></li>
+          <li><a value="UTM" href="javascript: void(0);" data-i18n="esriGeoQuestion.coordsUTM">UTM</a></li>
+        </ul>
+        <div tabindex="0" role="button" class="geo-switcher-icon" title="Select coordinate format">
+          <i class="webform-svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16"><path fill="#838388" d="M12.066 10.416C14.421 10.938 16 11.9 16 13c0 .73-.695 1.4-1.852 1.92l.45.09a.5.5 0 0 1 .402.498l-.01.09a.5.5 0 0 1-.498.402l-.09-.01-2.5-.5a.5.5 0 0 1-.313-.775l.057-.069 1.5-1.5a.5.5 0 0 1 .765.638l-.057.07-.224.224C14.492 13.73 15 13.338 15 13c0-.492-1.398-1.292-3.657-1.71zM1.532 10l.09.014 2 .5a.5.5 0 0 1 .335.688l-.041.074-1 1.5a.5.5 0 0 1-.875-.475l.043-.08.144-.22C1.438 12.355 1 12.73 1 13c0 .837 3.101 2 7 2a19 19 0 0 0 2.527-.165 1.5 1.5 0 0 0 .222.984C9.893 15.936 8.966 16 8 16c-4.418 0-8-1.343-8-3 0-.723.682-1.386 1.819-1.905l-.44-.11A.5.5 0 0 1 1 10.468l.014-.09a.5.5 0 0 1 .517-.377M7.8 0c2.822 0 5.184 2.265 5.39 5.147a5.62 5.62 0 0 1-1.14 3.723L7.8 14 3.551 8.853A5.58 5.58 0 0 1 2.41 5.147C2.616 2.265 4.978 0 7.8 0m0 1C5.512 1 3.576 2.85 3.408 5.207a4.56 4.56 0 0 0 .914 3.01L7.8 12.428l3.577-4.337a4.6 4.6 0 0 0 .816-2.88C12.02 2.847 10.086 1 7.8 1m.021 1.5c1.548.02 2.796 1.28 2.777 2.822-.02 1.548-1.28 2.797-2.815 2.778h-.022c-1.548-.02-2.78-1.264-2.76-2.8v-.022C5.02 3.73 6.28 2.48 7.82 2.5m-.012 1A1.8 1.8 0 0 0 6 5.284v.022A1.773 1.773 0 0 0 7.79 7.1c.985.012 1.795-.79 1.808-1.79.012-.987-.79-1.797-1.79-1.81"></path></svg></i>
+        </div></div>
+
+        <!-- INPUT SECTION -->
+        <div class="geo-input-section"><div class="geoPoint-input dd-input-mode">
+            
+            
+          <!-- Decimal Degrees -->
+          <div class="line-section dd-format">
+            <label class="geo lat">
+              <span data-i18n="esriGeoQuestion.pointLat">Lat: </span>
+              <input class="ignore" name="lat" aria-label="latitude" type="number" min="-90" max="90">
+              <span class="geo-unit">°</span>
+            </label>
+            <label class="geo long">
+              <span data-i18n="esriGeoQuestion.pointLang">Lon: </span>
+              <input class="ignore" name="long" aria-label="longitude" type="number" min="-180" max="180">
+              <span class="geo-unit">°</span>
+            </label>
+          </div>
+
+          <!-- Degree Minutes Seconds -->
+          <div class="line-section dms-format">
+            <label class="line-section__item lat-dms">
+              <span class="geo-label" data-i18n="esriGeoQuestion.pointLat">Lat: </span>
+              <span class="geo deg">
+                <input class="ignore" name="lat-deg" aria-label="degree" type="number" min="0" max="90">
+                <span class="geo-unit">°</span>
+              </span>
+              <span class="geo min">
+                <input class="ignore" name="lat-min" aria-label="minute" type="number" min="0" max="59">
+                <span class="geo-unit">’</span>
+              </span>
+              <span class="geo sec">
+                <input class="ignore" name="lat-sec" aria-label="second" type="number" min="0" max="59">
+                <span class="geo-unit">”</span>
+              </span>
+              <span class="geo select">
+                
+          <select class="ignore" aria-label="hemisphere" name="lat-hem">
+            <option value="N" data-i18n="esriGeoQuestion.latNorth" selected="selected">N</option>
+            <option value="S" data-i18n="esriGeoQuestion.latSouth">S</option>
+          </select>
+              </span>
+            </label>
+            <label class="line-section__item long-dms">
+              <span class="geo-label" data-i18n="esriGeoQuestion.pointLang">Lon: </span>
+              <span class="geo deg">
+                <input class="ignore" name="long-deg" aria-label="degree" type="number" min="0" max="180">
+                <span class="geo-unit">°</span>
+              </span>
+              <span class="geo min">
+                <input class="ignore" name="long-min" aria-label="minute" type="number" min="0" max="59">
+                <span class="geo-unit">’</span>
+              </span>
+              <span class="geo sec">
+                <input class="ignore" name="long-sec" aria-label="second" type="number" min="0" max="59">
+                <span class="geo-unit">”</span>
+              </span>
+              <span class="geo select">
+                
+          <select class="ignore" aria-label="hemisphere" name="long-hem">
+            <option value="W" data-i18n="esriGeoQuestion.lonWest" selected="selected">W</option>
+            <option value="E" data-i18n="esriGeoQuestion.lonEast">E</option>
+          </select>
+              </span>
+            </label>
+          </div>
+
+          <!-- MGRS -->
+          <div class="line-section mgrs-format">
+            <label class="geo mgrs">
+              <span data-i18n="esriGeoQuestion.pointMGRS">MGRS: </span>
+              <input class="ignore" name="mgrs" aria-label="military grid reference system" type="text">
+            </label>
+          </div>
+
+          <!-- UTM -->
+          <div class="line-section utm-format">
+            <label class="line-section__item utm-group">
+              <label class="geo zone-utm">
+                <span class="geo-label" data-i18n="esriGeoQuestion.pointUTMZone">Zone: </span>
+                <input class="ignore" name="zone-utm" aria-label="zone" type="number" min="0" max="60">
+              </label>
+              <label class="geo hemisphere-utm">
+                <span class="geo-label" data-i18n="esriGeoQuestion.pointUTMHemi">Hemisphere: </span>
+                
+          <select class="ignore" aria-label="hemisphere" name="hemisphere-utm">
+            <option value="N" data-i18n="esriGeoQuestion.pointUTMHemiN" selected="selected">North</option>
+            <option value="S" data-i18n="esriGeoQuestion.pointUTMHemiS">South</option>
+          </select>
+              </label>
+            </label>
+            <label class="line-section__item utm-group">
+              <label class="geo easting-utm">
+                <span class="geo-label" data-i18n="esriGeoQuestion.pointUTMEasting">Easting (m): </span>
+                <input class="ignore" name="easting-utm" aria-label="easting" type="number" min="0">
+              </label>
+              <label class="geo northing-utm">
+                <span class="geo-label" data-i18n="esriGeoQuestion.pointUTMNorthing">Northing (m): </span>
+                <input class="ignore" name="northing-utm" aria-label="northing" type="number">
+              </label>
+            </label>
+          </div>
+          
+          <div class="line-section alt-format hidden">
+            <label class="geo alt">
+              <span class="geo-label" data-i18n="esriGeoQuestion.pointAltitude">Altitude (m): </span>
+              <input class="ignore" name="alt" aria-label="altitude" type="number">
+            </label>
+          </div>
+          </div></div>
+      </div>
+    </div>
+  </div><span class="or-required-msg active" id="id17" data-i18n="constraint.required" role="alert" title="This is a required question.">This is a required question.</span></label><label class="question non-select  type-number"><div class="label-container"><span class="question-label active" id="id18" role="heading" aria-level="3">كم عدد الخرائط أو الطبقات التي قمت برفعها او انشائها على المنصة</span><span class="required" id="id19">*</span></div><div class="widget number"><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_4" data-required="true()" data-type-xml="decimal" step="any" id="id20" aria-labelledby="id18" aria-describedby="id20" aria-required="true" class="number-input"><i class="webform-svg-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.56973 8.22652C9.60928 8.42988 9.62906 8.64681 9.62906 8.87729C9.62906 9.31923 9.56088 9.70945 9.42454 10.048C9.2882 10.3865 9.10719 10.6897 8.88152 10.9577C8.65585 11.2257 8.39727 11.4678 8.10578 11.6841C7.81429 11.9003 7.5134 12.1072 7.2031 12.3047C6.89281 12.4927 6.58251 12.6784 6.27221 12.8618C5.96192 13.0451 5.67748 13.2402 5.4189 13.4471C5.16032 13.654 4.93935 13.8773 4.75599 14.1171C4.57264 14.3568 4.45275 14.6319 4.39633 14.9422H9.53032V16H3C3.04701 15.4076 3.1528 14.9022 3.31735 14.4838C3.4819 14.0653 3.69111 13.701 3.94499 13.3907C4.19887 13.0804 4.48566 12.8077 4.80536 12.5726C5.12506 12.3376 5.45886 12.1166 5.80677 11.9097C6.2299 11.6464 6.60132 11.4043 6.92102 11.1834C7.24072 10.9624 7.50635 10.7391 7.71791 10.5134C7.92948 10.2877 8.08933 10.0433 8.19746 9.77997C8.3056 9.51669 8.35966 9.2111 8.35966 8.86319C8.35966 8.5905 8.30795 8.34368 8.20451 8.12271C8.10108 7.90174 7.96239 7.71133 7.78843 7.55148C7.61448 7.39163 7.40997 7.26939 7.17489 7.18477C6.93982 7.10014 6.69065 7.05783 6.42736 7.05783C6.07945 7.05783 5.78091 7.1307 5.53173 7.27645C5.28256 7.42219 5.07804 7.6126 4.91819 7.84767C4.75834 8.08275 4.64316 8.34838 4.57264 8.64457C4.50212 8.94076 4.47156 9.2393 4.48096 9.5402H3.44V13H2.25V5.888H0V4.936C0.0398421 4.936 0.101598 4.93667 0.185266 4.93802C1.33711 4.95657 2.33142 4.13474 2.53 3H3.44V8.12072C3.57173 7.69201 3.77532 7.32127 4.05078 7.00846C4.32816 6.69346 4.67372 6.44664 5.08745 6.26798C5.50118 6.08933 5.97132 6 6.49788 6C6.93042 6 7.33709 6.06347 7.71791 6.19041C8.09873 6.31735 8.43018 6.5007 8.71227 6.74048C8.99436 6.98026 9.21768 7.27879 9.38223 7.63611C9.39114 7.65546 9.39981 7.67497 9.40824 7.69465C9.35083 7.41995 9.32501 7.12359 9.33079 6.80556H10.5113C10.5299 7.44445 10.7151 7.96528 11.0669 8.36806C11.4188 8.77083 11.9326 8.97222 12.6086 8.97222C12.8956 8.97222 13.1688 8.92824 13.428 8.84028C13.6873 8.75231 13.9141 8.62732 14.1086 8.46528C14.303 8.30324 14.4581 8.10417 14.5738 7.86806C14.6896 7.63194 14.7475 7.36574 14.7475 7.06944C14.7475 6.76389 14.6919 6.49306 14.5808 6.25694C14.4697 6.02083 14.3215 5.82176 14.1363 5.65972C13.9512 5.49768 13.7313 5.37732 13.4766 5.29861C13.222 5.21991 12.9465 5.18056 12.6502 5.18056C12.4002 5.18056 12.1641 5.19444 11.9419 5.22222V4.22222C11.9882 4.23148 12.0299 4.23611 12.0669 4.23611H12.4558C12.7058 4.23611 12.9442 4.20139 13.1711 4.13194C13.3979 4.0625 13.597 3.96065 13.7683 3.82639C13.9396 3.69213 14.0762 3.52315 14.178 3.31944C14.2799 3.11574 14.3308 2.88426 14.3308 2.625C14.3308 2.09722 14.1641 1.70139 13.8308 1.4375C13.4975 1.17361 13.0808 1.04167 12.5808 1.04167C12.266 1.04167 11.9905 1.09954 11.7544 1.21528C11.5183 1.33102 11.3238 1.48611 11.1711 1.68056C11.0183 1.875 10.9049 2.10185 10.8308 2.36111C10.7567 2.62037 10.7197 2.89352 10.7197 3.18056H9.53913C9.55765 2.70833 9.63403 2.27778 9.76829 1.88889C9.90255 1.5 10.0947 1.16667 10.3447 0.888889C10.5947 0.61111 10.9072 0.393519 11.2822 0.236111C11.6572 0.0787029 12.09 0 12.5808 0C13.0067 0 13.4026 0.0532402 13.7683 0.159722C14.134 0.266204 14.4512 0.425925 14.7197 0.638889C14.9882 0.851853 15.1988 1.125 15.3516 1.45833C15.5044 1.79167 15.5808 2.18518 15.5808 2.63889C15.5808 3.08334 15.4512 3.47685 15.1919 3.81944C14.9326 4.16204 14.6086 4.4213 14.2197 4.59722C14.8215 4.75463 15.2683 5.03703 15.56 5.47222C15.8516 5.90741 15.9975 6.42129 15.9975 7.01389C15.9975 7.50463 15.9072 7.9375 15.7266 8.3125C15.5461 8.6875 15.303 9 14.9975 9.25C14.6919 9.5 14.3331 9.6875 13.9211 9.8125C13.509 9.9375 13.0715 10 12.6086 10C12.1086 10 11.6549 9.93056 11.2475 9.79167C10.8401 9.65278 10.4928 9.44676 10.2058 9.17361C9.93325 8.91426 9.72124 8.59856 9.56973 8.22652Z" fill="#333333"></path>
+</svg></i></div><span class="or-required-msg active" id="id20" data-i18n="constraint.required" role="alert" title="This is a required question.">This is a required question.</span></label><label class="question non-select type-date"><div class="label-container"><span class="question-label active" id="id21" role="heading" aria-level="3">تاريخ اخر طبقة قمت برفعها</span></div><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_6" data-type-xml="date" id="id22" aria-labelledby="id21" class="mask-date" style="display: none;"><calcite-input-date-picker class="calcite-date-picker" scale="s" lang="en" aria-labelledby="id21" value="" calendars="2" layout="horizontal" overlay-positioning="absolute" placement="bottom-start" status="idle" calcite-hydrated=""></calcite-input-date-picker></label><label class="question non-select  type-time"><div class="label-container"><span class="question-label active" id="id23" role="heading" aria-level="3">في اي ساعة من اليوم تفضل العمل على المنصة</span></div><div class="widget time"><input type="time" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_7" data-type-xml="time" id="id24" aria-labelledby="id23" style="display: none;"><calcite-input-time-picker class="calcite-time-picker" scale="s" lang="en" active="false" hourdisplayformat="12" step="60" aria-labelledby="id23" role="application" hour-format="user" placement="auto" status="idle" calcite-hydrated="">
+    </calcite-input-time-picker><i class="webform-svg-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.6 0 0 3.6 0 8C0 12.4 3.6 16 8 16C12.4 16 16 12.4 16 8C16 3.6 12.4 0 8 0ZM8 15C4.15 15 1 11.85 1 8C1 4.15 4.15 1 8 1C11.85 1 15 4.15 15 8C15 11.85 11.85 15 8 15ZM11.8254 11.1204L8.5 8.27003V4H7.5V8.72997L11.1746 11.8796L11.8254 11.1204Z" fill="#333333"></path>
+</svg></i></div></label><label class="question non-select type-hub-website"><div class="label-container"><span class="question-label active" id="id25" role="heading" aria-level="3">ضع رابط لخريطة تفاعلية قمت بتصميمها من المنصة</span></div><div class="widget website"><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_8" data-constraint="regex(.,'^((https?|ftps?)\://|)(((?:(?:[\da-zA-Z](?:[-\da-zA-Z]{0,61}[\da-zA-Z])?)\.)+(?:[a-zA-Z](?:[-\da-zA-Z]{0,61}[\da-zA-Z])?)\.?)|localhost)(\:\d+)?(/(?:[^?#\s/]+/)*(?:[^?#\s/]+(?:\?[^?#\s/]*)?(?:#[A-Za-z][\w.:-]*)?)?)?')" data-type-xml="string" id="id26" aria-labelledby="id25" aria-describedby="id26"><i class="webform-svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16"><path fill="#838388" fill-rule="evenodd" d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16m3.23-11.03a10 10 0 0 1-2.73.518V7.5h3.236a9 9 0 0 0-.506-2.53M9.108 1.741a7.9 7.9 0 0 1 1.728 2.305 9 9 0 0 1-2.336.44V1.245q.315.229.608.497M5.164 4.047c.74.246 1.526.396 2.336.44V1.245a7 7 0 0 0-.62.508 7.9 7.9 0 0 0-1.716 2.294m-.9 3.453a9 9 0 0 1 .506-2.53 10 10 0 0 0 2.73.518V7.5zM8.5 10.512a10 10 0 0 1 2.73.518 9 9 0 0 0 .506-2.53H8.5zm.603 3.751q-.292.265-.603.492v-3.242c.81.044 1.596.194 2.336.44a7.9 7.9 0 0 1-1.733 2.31M7.5 11.513a9 9 0 0 0-2.336.44 7.8 7.8 0 0 0 1.752 2.327q.282.255.584.475zm-2.73-.482A9 9 0 0 1 4.264 8.5H7.5v2.012a10 10 0 0 0-2.73.518m7 1.289a10 10 0 0 1 1.15.66 6.9 6.9 0 0 1-2.8 1.69c.66-.68 1.14-1.33 1.65-2.35m3.21-3.82h-2.24c-.05 1.02-.25 2-.58 2.9q.79.37 1.42.82a6.9 6.9 0 0 0 1.4-3.72m-2.24-1c-.05-1.02-.25-2-.58-2.9q.79-.37 1.42-.82a6.9 6.9 0 0 1 1.4 3.72zm-2.62-6.17c.66.68 1.14 1.33 1.65 2.35q.58-.28 1.15-.66a6.9 6.9 0 0 0-2.8-1.69M4.23 12.32c.51 1.02.99 1.67 1.65 2.35a6.9 6.9 0 0 1-2.8-1.69q.57-.38 1.15-.66M1.02 8.5h2.24c.05 1.02.25 2 .58 2.9-.79.37-1.42.82-1.42.82a6.9 6.9 0 0 1-1.4-3.72m2.24-1H1.02c.1-1.39.6-2.68 1.4-3.72q.63.45 1.42.82c-.33.9-.53 1.88-.58 2.9m-.18-4.48s.57.38 1.15.66c.51-1.02.99-1.67 1.65-2.35a6.9 6.9 0 0 0-2.8 1.69" clip-rule="evenodd"></path></svg></i></div><span class="or-constraint-msg active" id="id26" data-i18n="constraint.invalid" role="alert" title="Please input a valid value.">Please input a valid value.</span></label><label class="question or-appearance-minimal" random-verified="yes"><div class="label-container"><span class="question-label active" id="id31" role="heading" aria-level="3">اختار الجامعة  التي تدرس بها</span><span class="required" id="id32">*</span></div><select name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_13" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_13" data-required="true()" data-type-xml="select1" id="id33" aria-labelledby="id31" aria-describedby="id33" aria-required="true" style="display: none;"><option value="" selected="selected">...</option><option value="جامعة القاهرة">جامعة القاهرة</option><option value="جامعة عين شمس">جامعة عين شمس</option><option value="جامعة اسكندرية">جامعة اسكندرية</option><option value="other">جامعة اخرى</option></select>
+        <div class="btn-group bootstrap-select widget clearfix">
+            <button type="button" class="btn btn-default dropdown-toggle clearfix" data-toggle="dropdown" aria-labelledby="id31" aria-describedby="id33" aria-required="true">
+                <span class="selected" data-i18n="selectpicker.noneselected" title="-Please select-">-Please select-</span><span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" role="menu">
+            <li>
+                <a class="option-wrapper" tabindex="-1" href="#">
+                    <label>
+                        <input class="ignore" type="radio" name="3153.8479282999465" value="جامعة القاهرة">
+                        
+                        <span class="option-label">جامعة القاهرة</span>
+                    </label>
+                </a>
+            </li>
+            <li>
+                <a class="option-wrapper" tabindex="-1" href="#">
+                    <label>
+                        <input class="ignore" type="radio" name="3153.8479282999465" value="جامعة عين شمس">
+                        
+                        <span class="option-label">جامعة عين شمس</span>
+                    </label>
+                </a>
+            </li>
+            <li>
+                <a class="option-wrapper" tabindex="-1" href="#">
+                    <label>
+                        <input class="ignore" type="radio" name="3153.8479282999465" value="جامعة اسكندرية">
+                        
+                        <span class="option-label">جامعة اسكندرية</span>
+                    </label>
+                </a>
+            </li>
+            <li>
+                <a class="option-wrapper" tabindex="-1" href="#">
+                    <label class="survey123-dropdown-other">
+                        <input class="ignore" type="radio" name="3153.8479282999465" value="other">
+                        
+                        <span class="option-label">جامعة اخرى</span>
+                    </label>
+                </a>
+            </li></ul>
+        </div><span class="or-option-translations" style="display:none;">
+                </span><span class="or-required-msg active" id="id33" data-i18n="constraint.required" role="alert" title="This is a required question.">This is a required question.</span><label class="question or-branch pre-init non-select survey123-dropdown-other disabled" data-is-non-relevant="true"><div class="label-container"><span class="question-label active" id="id34" role="heading" aria-level="3">جامعة اخرى</span></div><input type="text" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_13_other" data-relevant="selected( /xls-e25bcfe8df8c4902885082ff460b69c0/field_13 , 'other')" data-type-xml="string" id="id35" aria-labelledby="id34" disabled="disabled"><span class="or-runtime-msg active" role="alert">Answer must be at most 255 characters.</span></label></label><fieldset class="question simple-select  type-singleChoice" random-verified="yes"><fieldset role="presentation"><legend><span class="question-label active" id="id36" role="heading" aria-level="3">ما نوع الحساب الذي تستخدمة على المنصة</span><span class="required" id="id37">*</span>
+                    </legend><div class="option-wrapper" role="radiogroup" aria-labelledby="id36" aria-describedby="id44" aria-required="true"><label class="" role="presentation"><input type="radio" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_9" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_9" value="public حساب مجاني" data-required="true()" data-type-xml="select1" id="id38">
+      <i class="webform-svg-icon radio"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path class="background" fill="#000" fill-rule="evenodd" d="M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0zm0 3a9 9 0 100 18 9 9 0 000-18z"></path>
+    <path class="checkmark" fill="#000" fill-rule="evenodd" d="M12 6a6 6 0 110 12 6 6 0 010-12z"></path>
+  </g>
+</svg></i>
+    <span class="option-label active" id="id39">public حساب مجاني</span></label><label class="" role="presentation"><input type="radio" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_9" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_9" value="Organizational حساب مؤسسي" data-required="true()" data-type-xml="select1" id="id40">
+      <i class="webform-svg-icon radio"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path class="background" fill="#000" fill-rule="evenodd" d="M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0zm0 3a9 9 0 100 18 9 9 0 000-18z"></path>
+    <path class="checkmark" fill="#000" fill-rule="evenodd" d="M12 6a6 6 0 110 12 6 6 0 010-12z"></path>
+  </g>
+</svg></i>
+    <span class="option-label active" id="id41">Organizational حساب مؤسسي</span></label><label class="" role="presentation"><input type="radio" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_9" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_9" value="Trial حساب تجريبي" data-required="true()" data-type-xml="select1" id="id42">
+      <i class="webform-svg-icon radio"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path class="background" fill="#000" fill-rule="evenodd" d="M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0zm0 3a9 9 0 100 18 9 9 0 000-18z"></path>
+    <path class="checkmark" fill="#000" fill-rule="evenodd" d="M12 6a6 6 0 110 12 6 6 0 010-12z"></path>
+  </g>
+</svg></i>
+    <span class="option-label active" id="id43">Trial حساب تجريبي</span></label></div></fieldset><span class="or-required-msg active" id="id44" data-i18n="constraint.required" role="alert" title="This is a required question.">This is a required question.</span></fieldset><fieldset class="question simple-select  type-multipleChoice" random-verified="yes"><fieldset role="presentation"><legend><span class="question-label active" id="id45" role="heading" aria-level="3">ما التطبيقات التي استخدمتها داخل المنصة</span><span class="required" id="id46">*</span>
+                    </legend><div class="option-wrapper" role="list" aria-labelledby="id45" aria-describedby="id55" aria-required="true"><label class=""><input type="checkbox" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_11" value="Map_Viewer" data-required="true()" data-type-xml="select" id="id47">
+      <i class="webform-svg-icon checkbox"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path class="background" fill="#000" fill-rule="nonzero" d="M21.995 0C23.102 0 24 .897 24 2.005v19.99A2.005 2.005 0 0121.995 24H2.005A2.005 2.005 0 010 21.995V2.005C0 .898.897 0 2.005 0h19.99zM21 3H3v18h18V3z"></path>
+    <path class="checkmark" fill="#000" fill-rule="nonzero" d="M17.931 6L20 8.087 10.172 18 5 12.783l2.069-2.087 3.103 3.13z"></path>
+  </g>
+</svg>
+</i>
+    <span class="option-label active" id="id48">Map Viewer</span></label><label class=""><input type="checkbox" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_11" value="Story_Map" data-required="true()" data-type-xml="select" id="id49">
+      <i class="webform-svg-icon checkbox"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path class="background" fill="#000" fill-rule="nonzero" d="M21.995 0C23.102 0 24 .897 24 2.005v19.99A2.005 2.005 0 0121.995 24H2.005A2.005 2.005 0 010 21.995V2.005C0 .898.897 0 2.005 0h19.99zM21 3H3v18h18V3z"></path>
+    <path class="checkmark" fill="#000" fill-rule="nonzero" d="M17.931 6L20 8.087 10.172 18 5 12.783l2.069-2.087 3.103 3.13z"></path>
+  </g>
+</svg>
+</i>
+    <span class="option-label active" id="id50">Story Map</span></label><label class=""><input type="checkbox" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_11" value="Survey_123" data-required="true()" data-type-xml="select" id="id51">
+      <i class="webform-svg-icon checkbox"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path class="background" fill="#000" fill-rule="nonzero" d="M21.995 0C23.102 0 24 .897 24 2.005v19.99A2.005 2.005 0 0121.995 24H2.005A2.005 2.005 0 010 21.995V2.005C0 .898.897 0 2.005 0h19.99zM21 3H3v18h18V3z"></path>
+    <path class="checkmark" fill="#000" fill-rule="nonzero" d="M17.931 6L20 8.087 10.172 18 5 12.783l2.069-2.087 3.103 3.13z"></path>
+  </g>
+</svg>
+</i>
+    <span class="option-label active" id="id52">Survey 123</span></label><label class=""><input type="checkbox" name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_11" value="Dashbord" data-required="true()" data-type-xml="select" id="id53">
+      <i class="webform-svg-icon checkbox"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path class="background" fill="#000" fill-rule="nonzero" d="M21.995 0C23.102 0 24 .897 24 2.005v19.99A2.005 2.005 0 0121.995 24H2.005A2.005 2.005 0 010 21.995V2.005C0 .898.897 0 2.005 0h19.99zM21 3H3v18h18V3z"></path>
+    <path class="checkmark" fill="#000" fill-rule="nonzero" d="M17.931 6L20 8.087 10.172 18 5 12.783l2.069-2.087 3.103 3.13z"></path>
+  </g>
+</svg>
+</i>
+    <span class="option-label active" id="id54">Dashbord</span></label></div></fieldset><span class="or-required-msg active" id="id55" data-i18n="constraint.required" role="alert" title="This is a required question.">This is a required question.</span></fieldset><fieldset class="question or-appearance-likert rating"><fieldset role="presentation"><legend><span class="question-label active" id="id56" role="heading" aria-level="3">Arc GIS Online ما تقيمك العام لتجربة استخدام منصة</span><span class="required" id="id57">*</span><span class="or-hint active ql-editor" id="id58"><p>★ سيئة</p><p>★★ مقبولة</p><p>★★★ جيدة</p><p>★★★★ جيدة جدا</p><p>★★★★★ ممتازة</p></span>
+                    </legend><div class="option-wrapper" role="radiogroup" aria-labelledby="id56" aria-describedby="id58 id74" aria-required="true"><label class="star" role="presentation"><input type="radio" name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" value="1" data-required="true()" data-type-xml="select1" id="id59"><span lang="und" class="option-label active" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/1:label" id="id60"></span><img lang="und" class="active" src="survey%20123_files/__survey123_builtin_rating_star_paY0.svg" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/1:label" id="id61" alt="1"><i class="webform-svg-icon rating"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path fill-rule="evenodd" stroke="#fff" d="m17.39 20.794-1.006-5.86c-.122-.713.179-1.638.696-2.142l4.258-4.151-5.884-.855c-.715-.104-1.503-.676-1.822-1.324L11 1.13 8.368 6.462c-.32.648-1.107 1.22-1.822 1.324L.662 8.64l4.258 4.15c.517.505.818 1.43.696 2.142L4.61 20.794l5.263-2.767c.64-.336 1.613-.336 2.252 0z"></path></svg></i></label><label class="star" role="presentation"><input type="radio" name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" value="2" data-required="true()" data-type-xml="select1" id="id62"><span lang="und" class="option-label active" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/2:label" id="id63"></span><img lang="und" class="active" src="survey%20123_files/__survey123_builtin_rating_star_paY0.svg" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/2:label" id="id64" alt="2"><i class="webform-svg-icon rating"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path fill-rule="evenodd" stroke="#fff" d="m17.39 20.794-1.006-5.86c-.122-.713.179-1.638.696-2.142l4.258-4.151-5.884-.855c-.715-.104-1.503-.676-1.822-1.324L11 1.13 8.368 6.462c-.32.648-1.107 1.22-1.822 1.324L.662 8.64l4.258 4.15c.517.505.818 1.43.696 2.142L4.61 20.794l5.263-2.767c.64-.336 1.613-.336 2.252 0z"></path></svg></i></label><label class="star" role="presentation"><input type="radio" name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" value="3" data-required="true()" data-type-xml="select1" id="id65"><span lang="und" class="option-label active" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/3:label" id="id66"></span><img lang="und" class="active" src="survey%20123_files/__survey123_builtin_rating_star_paY0.svg" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/3:label" id="id67" alt="3"><i class="webform-svg-icon rating"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path fill-rule="evenodd" stroke="#fff" d="m17.39 20.794-1.006-5.86c-.122-.713.179-1.638.696-2.142l4.258-4.151-5.884-.855c-.715-.104-1.503-.676-1.822-1.324L11 1.13 8.368 6.462c-.32.648-1.107 1.22-1.822 1.324L.662 8.64l4.258 4.15c.517.505.818 1.43.696 2.142L4.61 20.794l5.263-2.767c.64-.336 1.613-.336 2.252 0z"></path></svg></i></label><label class="star" role="presentation"><input type="radio" name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" value="4" data-required="true()" data-type-xml="select1" id="id68"><span lang="und" class="option-label active" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/4:label" id="id69"></span><img lang="und" class="active" src="survey%20123_files/__survey123_builtin_rating_star_paY0.svg" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/4:label" id="id70" alt="4"><i class="webform-svg-icon rating"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path fill-rule="evenodd" stroke="#fff" d="m17.39 20.794-1.006-5.86c-.122-.713.179-1.638.696-2.142l4.258-4.151-5.884-.855c-.715-.104-1.503-.676-1.822-1.324L11 1.13 8.368 6.462c-.32.648-1.107 1.22-1.822 1.324L.662 8.64l4.258 4.15c.517.505.818 1.43.696 2.142L4.61 20.794l5.263-2.767c.64-.336 1.613-.336 2.252 0z"></path></svg></i></label><label class="star" role="presentation"><input type="radio" name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" data-name="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online" value="5" data-required="true()" data-type-xml="select1" id="id71"><span lang="und" class="option-label active" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/5:label" id="id72"></span><img lang="und" class="active" src="survey%20123_files/__survey123_builtin_rating_star_paY0.svg" data-itext-id="/xls-e25bcfe8df8c4902885082ff460b69c0/arc_gis_online/5:label" id="id73" alt="5"><i class="webform-svg-icon rating"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path fill-rule="evenodd" stroke="#fff" d="m17.39 20.794-1.006-5.86c-.122-.713.179-1.638.696-2.142l4.258-4.151-5.884-.855c-.715-.104-1.503-.676-1.822-1.324L11 1.13 8.368 6.462c-.32.648-1.107 1.22-1.822 1.324L.662 8.64l4.258 4.15c.517.505.818 1.43.696 2.142L4.61 20.794l5.263-2.767c.64-.336 1.613-.336 2.252 0z"></path></svg></i></label><div class="rating-count"></div></div></fieldset><span class="or-required-msg active" id="id74" data-i18n="constraint.required" role="alert" title="This is a required question.">This is a required question.</span></fieldset><label class="question non-select or-appearance-multiline"><div class="label-container"><span class="question-label active" id="id75" role="heading" aria-level="3">اكتب مقترحك او ابرز المشاكل التي واجهتك اثناء استخدام المنصة</span><span class="required" id="id76">*</span></div><textarea name="/xls-e25bcfe8df8c4902885082ff460b69c0/field_3" data-required="true()" data-type-xml="string" id="id77" aria-labelledby="id75" aria-describedby="id77" aria-required="true"></textarea><span class="survey123-leftCharacter">1000</span><span class="or-required-msg active" id="id77" data-i18n="constraint.required" role="alert" title="This is a required question.">This is a required question.</span><span class="or-runtime-msg active" role="alert">Answer must be at most 1000 characters.</span></label><fieldset id="or-calculated-items" style="display:none;"><label class="calculation non-select "><input type="hidden" name="/xls-e25bcfe8df8c4902885082ff460b69c0/meta/instanceID" data-type-xml="string" id="id78" value="uuid:e1f13833-8c58-4e6c-b95a-615577091ee6"></label></fieldset></form></div><div class="captcha hide" id="captcha-container"><div class="question non-select"><div class="captcha-wrapper"><span class="tip"></span><div class="captcha-root"><input class="ignore"><div class="captcha-content" id="captcha"></div><div class="refresh"></div></div><span class="captcha-msg" role="alert"></span></div></div></div><div class="form-footer" style=""><div class="form-footer__nav"><button class="btn btn-survey123 previous-page disabled"><span class="label" data-i18n="app.back" title="Back">Back</span></button><div class="submit-container"><button id="validate-form" class="btn btn-survey123 has-spinner" style="cursor: pointer;"><span class="label" title="Submit">Submit</span><div class="spinner"><i class="webform-svg-icon on-primary icon-spin"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="#FFF" d="M10.177 3.25A5 5 0 1 0 11 6a.5.5 0 1 1 1 0 6 6 0 1 1-1.274-3.697l.024-.048V.75a.5.5 0 1 1 1 0v3a.5.5 0 0 1-.5.5h-3a.5.5 0 1 1 0-1z"></path></svg></i></div></button><progress id="uploading-progress-bar" value="0" max="100" hidden=""></progress></div><button class="btn btn-survey123 next-page disabled"><span class="label" data-i18n="app.next" title="Next">Next</span></button></div><div class="form-footer__state"><div class="progress round-conner"><div class="curRate round-conner"></div></div><div class="pagination"></div></div><div class="form-footer__jump-nav"><a href="#" class="btn btn-default disabled first-page" style="flex: 1; border-radius: 0;" data-i18n="app.toBegin" title="Return to beginning">Return to beginning</a> <a href="#" class="btn btn-default disabled last-page" style="flex: 1; border-radius: 0;" data-i18n="app.toEnd" title="Go to end">Go to end</a></div></div></div></section><section class="page hide" id="screenContentPage"><div class="screenContentContainer hide"><div class="form-background"></div><div class="form-header hasImage"><img src="survey%20123_files/whatsapp_image_2026_11_28_at_23_1795869568851_paY0.jpeg" style="width:100%;"></div><div class="content"><div id="screenContent" class="ql-editor"><p style="text-align:center;"><br></p><p style="text-align:center;"><strong style="font-size:24px;"><img alt="شكرا لك على تعاونك تم ارسال ردك بنجاح" src="survey%20123_files/__survey123_builtin_thankYouScreen_icon_paY0.svg" width="92"></strong></p><p style="text-align:center;"><br></p><p style="text-align:center;"><strong style="font-size:24px;">شكرا لك على تعاونك </strong></p><p style="text-align:center;"><strong style="font-size:24px;">تم ارسال ردك بنجاح</strong></p></div><p class="submit-again">Press <a href="javascript:void(0)" onclick="window.location.reload()">here</a> to submit another response.</p></div></div></section><section class="page hide" id="errorPage"><div class="error-page"><div class="form-top"></div><div class="content"><div class="confirmCircle"></div><div class="error-msg"></div><div class="error-details"></div></div></div></section><section class="page hide" id="menuPage"></section><div class="survey-footer ql-editor" role="contentinfo"><p style="text-align:center;">شكرا لتعاونكم </p></div><div dir="ltr" class="resize-sensor" style="pointer-events: none; position: absolute; inset: 0px; overflow: hidden; z-index: -1; visibility: hidden; max-width: 100%;"><div class="resize-sensor-expand" style="pointer-events: none; position: absolute; inset: 0px; overflow: hidden; z-index: -1; visibility: hidden; max-width: 100%;"><div style="position: absolute; left: 0px; top: 0px; transition: all; width: 690px; height: 3080px;"></div></div><div class="resize-sensor-shrink" style="pointer-events: none; position: absolute; inset: 0px; overflow: hidden; z-index: -1; visibility: hidden; max-width: 100%;"><div style="position: absolute; left: 0px; top: 0px; transition: all; width: 200%; height: 200%;"></div></div></div></div></body></html>
